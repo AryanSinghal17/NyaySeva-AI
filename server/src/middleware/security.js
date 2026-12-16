@@ -64,7 +64,9 @@ function installSecurity(app) {
   });
   if (!production) return;
 
-  app.set('trust proxy', process.env.TRUST_PROXY || 'loopback');
+  // Render terminates TLS at its edge. Trust only the immediate proxy.
+  const proxy = process.env.RENDER === 'true' ? 1 : (process.env.TRUST_PROXY || 'loopback');
+  app.set('trust proxy', proxy);
   app.use('/api', checkOrigin);
   app.post('/api/auth/login', limit(10, 15 * 60000,
     'Too many failed login attempts. Try again in 15 minutes.', { skipSuccessfulRequests: true }));

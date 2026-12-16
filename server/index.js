@@ -5,6 +5,7 @@ if (require.main === module && process.argv.includes('--production')) {
 
 const { validateEnvironment } = require('./src/config/environment');
 const production = process.env.NODE_ENV === 'production';
+const serveClient = production && process.env.RENDER !== 'true';
 if (require.main === module || production) validateEnvironment(process.env);
 require('./src/config/dns');
 
@@ -51,7 +52,7 @@ app.use('/api', (req, res) => {
 });
 
 const dist = path.resolve(__dirname, '../client/dist');
-if (production) {
+if (serveClient) {
   app.use(express.static(dist, { index: false }));
   app.get(['/', '/login', '/signup', '/cases', '/cases/:id', '/consultations', '/ai', '/profile'], (req, res) => {
     res.set('Cache-Control', 'no-store');
@@ -75,7 +76,7 @@ app.use((error, req, res, next) => {
 });
 
 async function startServer() {
-  if (production && !fs.existsSync(path.join(dist, 'index.html'))) {
+  if (serveClient && !fs.existsSync(path.join(dist, 'index.html'))) {
     console.error('Missing client build. Run npm run build in client first.');
     process.exitCode = 1;
     return;

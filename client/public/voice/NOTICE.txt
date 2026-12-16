@@ -1,0 +1,14 @@
+Local English dictation
+
+Transformers.js 3.8.1, Hugging Face, Apache 2.0
+https://github.com/huggingface/transformers.js
+
+Whisper Tiny English, ONNX Community quantized weights, Apache 2.0
+https://huggingface.co/onnx-community/whisper-tiny.en
+Original Whisper model, OpenAI, MIT
+https://github.com/openai/whisper
+
+ONNX Runtime Web, Microsoft, MIT
+https://github.com/microsoft/onnxruntime
+
+See LICENSE-APACHE.txt, LICENSE-WHISPER.txt and LICENSE-ONNX.txt in this directory.
